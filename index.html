@@ -1,0 +1,1846 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Albion Trade Empire</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <!-- ================== SVG ICON LIBRARY ================== -->
+        <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+            <defs>
+                <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#f4d878" />
+                    <stop offset="0.5" stop-color="#d4a849" />
+                    <stop offset="1" stop-color="#8a6420" />
+                </linearGradient>
+                <linearGradient id="goldGradLight" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#f8e498" />
+                    <stop offset="1" stop-color="#c8a040" />
+                </linearGradient>
+
+                <!-- ===== CROWN (brand) ===== -->
+                <symbol id="i-crown" viewBox="0 0 80 56">
+                    <path
+                        d="M6 44 L14 18 L28 32 L40 6 L52 32 L66 18 L74 44 Z"
+                        fill="url(#goldGrad)"
+                        stroke="#5a3a10"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"
+                    />
+                    <circle
+                        cx="14"
+                        cy="16"
+                        r="4"
+                        fill="#f4e090"
+                        stroke="#5a3a10"
+                        stroke-width="1"
+                    />
+                    <circle
+                        cx="40"
+                        cy="4"
+                        r="4"
+                        fill="#f4e090"
+                        stroke="#5a3a10"
+                        stroke-width="1"
+                    />
+                    <circle
+                        cx="66"
+                        cy="16"
+                        r="4"
+                        fill="#f4e090"
+                        stroke="#5a3a10"
+                        stroke-width="1"
+                    />
+                    <circle
+                        cx="14"
+                        cy="16"
+                        r="1.5"
+                        fill="#fff8d8"
+                        opacity="0.7"
+                    />
+                    <circle
+                        cx="40"
+                        cy="4"
+                        r="1.5"
+                        fill="#fff8d8"
+                        opacity="0.7"
+                    />
+                    <circle
+                        cx="66"
+                        cy="16"
+                        r="1.5"
+                        fill="#fff8d8"
+                        opacity="0.7"
+                    />
+                    <rect
+                        x="6"
+                        y="44"
+                        width="68"
+                        height="8"
+                        fill="#a87420"
+                        stroke="#5a3a10"
+                        stroke-width="1.2"
+                    />
+                    <line
+                        x1="10"
+                        y1="48"
+                        x2="70"
+                        y2="48"
+                        stroke="#5a3a10"
+                        stroke-width="1"
+                    />
+                    <circle cx="20" cy="48" r="1.5" fill="#f4d878" />
+                    <circle cx="40" cy="48" r="1.5" fill="#f4d878" />
+                    <circle cx="60" cy="48" r="1.5" fill="#f4d878" />
+                </symbol>
+
+                <!-- ===== NAV ICONS ===== -->
+                <symbol id="i-dashboard" viewBox="0 0 24 24">
+                    <rect
+                        x="3"
+                        y="4"
+                        width="18"
+                        height="16"
+                        rx="2"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                    />
+                    <line
+                        x1="3"
+                        y1="9"
+                        x2="21"
+                        y2="9"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                    />
+                    <circle cx="7.5" cy="14" r="1.4" fill="currentColor" />
+                    <line
+                        x1="11"
+                        y1="13"
+                        x2="18"
+                        y2="13"
+                        stroke="currentColor"
+                        stroke-width="1.4"
+                        stroke-linecap="round"
+                    />
+                    <line
+                        x1="11"
+                        y1="16"
+                        x2="16"
+                        y2="16"
+                        stroke="currentColor"
+                        stroke-width="1.4"
+                        stroke-linecap="round"
+                    />
+                </symbol>
+                <symbol id="i-scanner" viewBox="0 0 24 24">
+                    <circle
+                        cx="10.5"
+                        cy="10.5"
+                        r="6.5"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                    />
+                    <line
+                        x1="15.6"
+                        y1="15.6"
+                        x2="20"
+                        y2="20"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                    />
+                </symbol>
+                <symbol id="i-analise" viewBox="0 0 24 24">
+                    <line
+                        x1="4"
+                        y1="20"
+                        x2="4"
+                        y2="14"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                    />
+                    <line
+                        x1="10"
+                        y1="20"
+                        x2="10"
+                        y2="9"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                    />
+                    <line
+                        x1="16"
+                        y1="20"
+                        x2="16"
+                        y2="12"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                    />
+                    <polyline
+                        points="3 8 9 12 14 7 21 4"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                    <polyline
+                        points="17 4 21 4 21 8"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </symbol>
+                <symbol id="i-historico" viewBox="0 0 24 24">
+                    <circle
+                        cx="12"
+                        cy="12"
+                        r="9"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                    />
+                    <polyline
+                        points="12 7 12 12 16 14"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </symbol>
+                <symbol id="i-crafting" viewBox="0 0 24 24">
+                    <path
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linejoin="round"
+                        d="M12 2 l1.6 2.4 l2.8 -0.8 l0.4 2.8 l2.8 0.4 l-0.8 2.8 l2.4 1.6 l-2.4 1.6 l0.8 2.8 l-2.8 0.4 l-0.4 2.8 l-2.8 -0.8 l-1.6 2.4 l-1.6 -2.4 l-2.8 0.8 l-0.4 -2.8 l-2.8 -0.4 l0.8 -2.8 l-2.4 -1.6 l2.4 -1.6 l-0.8 -2.8 l2.8 -0.4 l0.4 -2.8 l2.8 0.8 z"
+                    />
+                    <circle
+                        cx="12"
+                        cy="12"
+                        r="3.2"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                    />
+                </symbol>
+                <symbol id="i-coleta" viewBox="0 0 24 24">
+                    <circle
+                        cx="12"
+                        cy="4.5"
+                        r="2"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                    />
+                    <line
+                        x1="12"
+                        y1="6.5"
+                        x2="12"
+                        y2="20"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                    />
+                    <line
+                        x1="8.5"
+                        y1="11"
+                        x2="15.5"
+                        y2="11"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                    />
+                    <path
+                        d="M5 14 c0 4 3.5 7 7 7 s7 -3 7 -7"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                    />
+                    <line
+                        x1="3.5"
+                        y1="14"
+                        x2="6.5"
+                        y2="14"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                    />
+                    <line
+                        x1="17.5"
+                        y1="14"
+                        x2="20.5"
+                        y2="14"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                    />
+                </symbol>
+                <symbol id="i-revenda" viewBox="0 0 24 24">
+                    <polyline
+                        points="17 1 21 5 17 9"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                    <path
+                        d="M3 11 V9 a4 4 0 0 1 4 -4 h14"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                    <polyline
+                        points="7 23 3 19 7 15"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                    <path
+                        d="M21 13 v2 a4 4 0 0 1 -4 4 H3"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </symbol>
+                <symbol id="i-config" viewBox="0 0 24 24">
+                    <circle
+                        cx="12"
+                        cy="12"
+                        r="3"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                    />
+                    <path
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09A1.65 1.65 0 0 0 15 4.6a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+                    />
+                </symbol>
+
+                <!-- ===== STAT CARD ICONS (gold filled) ===== -->
+                <symbol id="i-coins" viewBox="0 0 24 24">
+                    <ellipse
+                        cx="12"
+                        cy="5"
+                        rx="7"
+                        ry="2.4"
+                        fill="url(#goldGrad)"
+                        stroke="#5a3a10"
+                        stroke-width="0.8"
+                    />
+                    <path
+                        d="M5 5 v3 c0 1.4 3.1 2.4 7 2.4 s7 -1 7 -2.4 v-3"
+                        fill="url(#goldGrad)"
+                        stroke="#5a3a10"
+                        stroke-width="0.8"
+                    />
+                    <ellipse
+                        cx="12"
+                        cy="8"
+                        rx="7"
+                        ry="2.4"
+                        fill="url(#goldGradLight)"
+                        opacity="0.8"
+                    />
+                    <path
+                        d="M5 10 v3 c0 1.4 3.1 2.4 7 2.4 s7 -1 7 -2.4 v-3"
+                        fill="url(#goldGrad)"
+                        stroke="#5a3a10"
+                        stroke-width="0.8"
+                    />
+                    <ellipse
+                        cx="12"
+                        cy="13"
+                        rx="7"
+                        ry="2.4"
+                        fill="url(#goldGradLight)"
+                        opacity="0.8"
+                    />
+                    <path
+                        d="M5 15 v3 c0 1.4 3.1 2.4 7 2.4 s7 -1 7 -2.4 v-3"
+                        fill="url(#goldGrad)"
+                        stroke="#5a3a10"
+                        stroke-width="0.8"
+                    />
+                    <ellipse
+                        cx="12"
+                        cy="18"
+                        rx="7"
+                        ry="2.4"
+                        fill="url(#goldGradLight)"
+                        opacity="0.8"
+                    />
+                </symbol>
+                <symbol id="i-trend-up" viewBox="0 0 24 24">
+                    <line
+                        x1="4"
+                        y1="20"
+                        x2="4"
+                        y2="14"
+                        stroke="url(#goldGrad)"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                    />
+                    <line
+                        x1="10"
+                        y1="20"
+                        x2="10"
+                        y2="10"
+                        stroke="url(#goldGrad)"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                    />
+                    <line
+                        x1="16"
+                        y1="20"
+                        x2="16"
+                        y2="6"
+                        stroke="url(#goldGrad)"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                    />
+                    <polyline
+                        points="3 11 8 7 13 11 20 4"
+                        fill="none"
+                        stroke="url(#goldGradLight)"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                    <polyline
+                        points="16 4 20 4 20 8"
+                        fill="none"
+                        stroke="url(#goldGradLight)"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </symbol>
+                <symbol id="i-target" viewBox="0 0 24 24">
+                    <circle
+                        cx="12"
+                        cy="12"
+                        r="9"
+                        fill="none"
+                        stroke="url(#goldGrad)"
+                        stroke-width="1.8"
+                    />
+                    <circle
+                        cx="12"
+                        cy="12"
+                        r="5.5"
+                        fill="none"
+                        stroke="url(#goldGrad)"
+                        stroke-width="1.6"
+                    />
+                    <circle
+                        cx="12"
+                        cy="12"
+                        r="2.2"
+                        fill="url(#goldGradLight)"
+                    />
+                </symbol>
+                <symbol id="i-box" viewBox="0 0 24 24">
+                    <path
+                        d="M12 2 L21 7 V17 L12 22 L3 17 V7 Z"
+                        fill="url(#goldGrad)"
+                        stroke="#5a3a10"
+                        stroke-width="1.2"
+                        stroke-linejoin="round"
+                    />
+                    <path
+                        d="M3 7 L12 12 L21 7"
+                        fill="none"
+                        stroke="#5a3a10"
+                        stroke-width="1.2"
+                    />
+                    <line
+                        x1="12"
+                        y1="12"
+                        x2="12"
+                        y2="22"
+                        stroke="#5a3a10"
+                        stroke-width="1.2"
+                    />
+                    <path
+                        d="M3 7 L12 12 L21 7 L12 2 Z"
+                        fill="url(#goldGradLight)"
+                        opacity="0.6"
+                    />
+                </symbol>
+                <symbol id="i-shield" viewBox="0 0 24 24">
+                    <path
+                        d="M12 2 L20 5 V12 C20 17 16 21 12 22 C8 21 4 17 4 12 V5 Z"
+                        fill="url(#goldGrad)"
+                        stroke="#5a3a10"
+                        stroke-width="1.2"
+                    />
+                    <polygon
+                        points="12 7 13.6 10.4 17.2 11 14.6 13.6 15.2 17.2 12 15.4 8.8 17.2 9.4 13.6 6.8 11 10.4 10.4"
+                        fill="#fff8d8"
+                        stroke="#5a3a10"
+                        stroke-width="0.7"
+                    />
+                </symbol>
+
+                <!-- ===== SECTION ICONS ===== -->
+                <symbol id="i-anvil" viewBox="0 0 24 24">
+                    <path
+                        d="M3 7 H17 V10 H21 L17 14 H10 L7 17 H4 L7 14 H3 Z"
+                        fill="url(#goldGrad)"
+                        stroke="#5a3a10"
+                        stroke-width="1"
+                    />
+                    <rect x="6" y="17" width="9" height="3" fill="#5a3a10" />
+                </symbol>
+                <symbol id="i-pickaxe" viewBox="0 0 24 24">
+                    <path
+                        d="M2 4 C8 3 14 5 21 12 L19 14 C13 7 7 5 2 6 Z"
+                        fill="url(#goldGrad)"
+                        stroke="#5a3a10"
+                        stroke-width="1"
+                    />
+                    <line
+                        x1="11"
+                        y1="9"
+                        x2="20"
+                        y2="22"
+                        stroke="#8a6420"
+                        stroke-width="2.4"
+                        stroke-linecap="round"
+                    />
+                </symbol>
+                <symbol id="i-cart" viewBox="0 0 24 24">
+                    <circle
+                        cx="9"
+                        cy="20"
+                        r="1.6"
+                        fill="url(#goldGrad)"
+                        stroke="#5a3a10"
+                        stroke-width="0.8"
+                    />
+                    <circle
+                        cx="18"
+                        cy="20"
+                        r="1.6"
+                        fill="url(#goldGrad)"
+                        stroke="#5a3a10"
+                        stroke-width="0.8"
+                    />
+                    <path
+                        d="M2 3 H5 L7.5 16 H19 L21.5 7 H7"
+                        fill="none"
+                        stroke="url(#goldGrad)"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </symbol>
+                <symbol id="i-bell" viewBox="0 0 24 24">
+                    <path
+                        d="M12 2 C8 2 5 5 5 9 V13 L3 17 H21 L19 13 V9 C19 5 16 2 12 2 Z"
+                        fill="url(#goldGrad)"
+                        stroke="#5a3a10"
+                        stroke-width="1.2"
+                        stroke-linejoin="round"
+                    />
+                    <path
+                        d="M9 19 C9 21 10.5 22 12 22 C13.5 22 15 21 15 19"
+                        fill="none"
+                        stroke="#5a3a10"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                    />
+                </symbol>
+                <symbol id="i-arrow-up" viewBox="0 0 24 24">
+                    <polyline
+                        points="3 17 9 11 13 15 21 7"
+                        fill="none"
+                        stroke="url(#goldGrad)"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                    <polyline
+                        points="14 7 21 7 21 14"
+                        fill="none"
+                        stroke="url(#goldGrad)"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </symbol>
+                <symbol id="i-star" viewBox="0 0 24 24">
+                    <polygon
+                        points="12 2 14.5 9 22 9.5 16 14.5 18 22 12 18 6 22 8 14.5 2 9.5 9.5 9"
+                        fill="url(#goldGrad)"
+                        stroke="#5a3a10"
+                        stroke-width="1"
+                    />
+                </symbol>
+                <symbol id="i-refresh" viewBox="0 0 24 24">
+                    <path
+                        d="M21 12 a9 9 0 1 1 -3 -6.7"
+                        fill="none"
+                        stroke="url(#goldGrad)"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                    />
+                    <polyline
+                        points="21 3 21 8 16 8"
+                        fill="none"
+                        stroke="url(#goldGrad)"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </symbol>
+                <symbol id="i-account" viewBox="0 0 24 24">
+                    <circle
+                        cx="12"
+                        cy="8"
+                        r="4"
+                        fill="none"
+                        stroke="url(#goldGrad)"
+                        stroke-width="1.8"
+                    />
+                    <path
+                        d="M4 21 c0 -4 4 -7 8 -7 s8 3 8 7"
+                        fill="none"
+                        stroke="url(#goldGrad)"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                    />
+                </symbol>
+                <symbol id="i-map" viewBox="0 0 24 24">
+                    <path
+                        d="M9 3 L3 6 V21 L9 18 L15 21 L21 18 V3 L15 6 Z"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linejoin="round"
+                    />
+                    <line
+                        x1="9"
+                        y1="3"
+                        x2="9"
+                        y2="18"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                    />
+                    <line
+                        x1="15"
+                        y1="6"
+                        x2="15"
+                        y2="21"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                    />
+                    <circle cx="6" cy="11" r="1.2" fill="currentColor" />
+                    <circle cx="18" cy="13" r="1.2" fill="currentColor" />
+                    <circle cx="12" cy="17" r="1.2" fill="currentColor" />
+                </symbol>
+                <symbol id="i-calc" viewBox="0 0 24 24">
+                    <rect
+                        x="5"
+                        y="3"
+                        width="14"
+                        height="18"
+                        rx="2"
+                        fill="none"
+                        stroke="url(#goldGrad)"
+                        stroke-width="1.6"
+                    />
+                    <rect
+                        x="7.5"
+                        y="5.5"
+                        width="9"
+                        height="3"
+                        rx="0.5"
+                        fill="url(#goldGrad)"
+                        opacity="0.4"
+                    />
+                    <circle cx="9" cy="12" r="0.9" fill="url(#goldGrad)" />
+                    <circle cx="12" cy="12" r="0.9" fill="url(#goldGrad)" />
+                    <circle cx="15" cy="12" r="0.9" fill="url(#goldGrad)" />
+                    <circle cx="9" cy="15.5" r="0.9" fill="url(#goldGrad)" />
+                    <circle cx="12" cy="15.5" r="0.9" fill="url(#goldGrad)" />
+                    <circle cx="15" cy="15.5" r="0.9" fill="url(#goldGrad)" />
+                    <circle cx="9" cy="18.5" r="0.9" fill="url(#goldGrad)" />
+                    <circle
+                        cx="13.5"
+                        cy="18.5"
+                        r="2.2"
+                        fill="url(#goldGradLight)"
+                    />
+                </symbol>
+
+                <!-- Symbols for activity rows -->
+                <symbol id="i-arr-up" viewBox="0 0 24 24">
+                    <polyline
+                        points="6 14 12 8 18 14"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </symbol>
+                <symbol id="i-arr-down" viewBox="0 0 24 24">
+                    <polyline
+                        points="6 10 12 16 18 10"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </symbol>
+                <symbol id="i-check" viewBox="0 0 24 24">
+                    <polyline
+                        points="4 12 10 18 20 6"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </symbol>
+            </defs>
+        </svg>
+
+        <div class="app">
+            <!-- HEADER -->
+            <header class="header">
+                <div class="brand">
+                    <div class="brand-logo">
+                        <svg width="48" height="36">
+                            <use href="#i-crown" />
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        <div class="brand-title">ALBION TRADE EMPIRE</div>
+                        <div class="brand-sub">MERCADO · ANÁLISE · LUCRO</div>
+                    </div>
+                </div>
+
+                <nav class="nav" id="mainNav">
+                    <button class="nav-item active" data-view="dashboard">
+                        <svg class="nav-svg"><use href="#i-dashboard" /></svg
+                        ><span>Dashboard</span>
+                    </button>
+                    <button class="nav-item" data-view="scanner">
+                        <svg class="nav-svg"><use href="#i-scanner" /></svg
+                        ><span>Scanner</span>
+                    </button>
+                    <button class="nav-item" data-view="analise">
+                        <svg class="nav-svg"><use href="#i-analise" /></svg
+                        ><span>Análise</span>
+                    </button>
+                    <button class="nav-item" data-view="historico">
+                        <svg class="nav-svg"><use href="#i-historico" /></svg
+                        ><span>Histórico</span>
+                    </button>
+                    <button class="nav-item" data-view="crafting">
+                        <svg class="nav-svg"><use href="#i-crafting" /></svg
+                        ><span>Crafting</span>
+                    </button>
+                    <button class="nav-item" data-view="planejador">
+                        <svg class="nav-svg"><use href="#i-map" /></svg
+                        ><span>Planejador</span>
+                    </button>
+                    <button class="nav-item" data-view="coleta">
+                        <svg class="nav-svg"><use href="#i-coleta" /></svg
+                        ><span>Coleta</span>
+                    </button>
+                    <button class="nav-item" data-view="revenda">
+                        <svg class="nav-svg"><use href="#i-revenda" /></svg
+                        ><span>Revenda</span>
+                    </button>
+                    <button class="nav-item" data-view="config">
+                        <svg class="nav-svg"><use href="#i-config" /></svg
+                        ><span>Configurações</span>
+                    </button>
+                </nav>
+
+                <div class="user">
+                    <div class="user-info">
+                        <div class="user-amount">12.450.000</div>
+                        <div class="user-label">Prata</div>
+                    </div>
+                    <div class="user-avatar"></div>
+                </div>
+            </header>
+
+            <!-- ============== DASHBOARD VIEW ============== -->
+            <section class="view active" id="view-dashboard">
+                <div class="main">
+                    <div class="left">
+                        <!-- STAT CARDS -->
+                        <div class="stats">
+                            <div class="stat-card">
+                                <div class="stat-head">
+                                    <svg class="stat-svg">
+                                        <use href="#i-coins" />
+                                    </svg>
+                                    <span class="stat-label"
+                                        >PATRIMÔNIO TOTAL</span
+                                    >
+                                </div>
+                                <div class="stat-value">12.450.000</div>
+                                <div class="stat-unit">Prata</div>
+                                <div class="stat-foot positive">
+                                    ↑ +8.7% (7d)
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-head">
+                                    <svg class="stat-svg">
+                                        <use href="#i-trend-up" />
+                                    </svg>
+                                    <span class="stat-label"
+                                        >LUCRO (7 DIAS)</span
+                                    >
+                                </div>
+                                <div class="stat-value">1.250.000</div>
+                                <div class="stat-unit">Prata</div>
+                                <div class="stat-foot positive">↑ +12.4%</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-head">
+                                    <svg class="stat-svg">
+                                        <use href="#i-target" />
+                                    </svg>
+                                    <span class="stat-label"
+                                        >OPORTUNIDADES</span
+                                    >
+                                </div>
+                                <div class="stat-value">18</div>
+                                <div class="stat-unit">Itens</div>
+                                <div class="stat-foot link">
+                                    <a href="#" data-goto="scanner"
+                                        >↗ Ver Scanner</a
+                                    >
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-head">
+                                    <svg class="stat-svg">
+                                        <use href="#i-box" />
+                                    </svg>
+                                    <span class="stat-label"
+                                        >ITENS MONITORADOS</span
+                                    >
+                                </div>
+                                <div class="stat-value">142</div>
+                                <div class="stat-unit">Itens</div>
+                                <div class="stat-foot link">
+                                    <a href="#" data-goto="analise"
+                                        >↗ Ver Todos</a
+                                    >
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-head">
+                                    <svg class="stat-svg">
+                                        <use href="#i-shield" />
+                                    </svg>
+                                    <span class="stat-label">MARGEM MÉDIA</span>
+                                </div>
+                                <div class="stat-value">24.6%</div>
+                                <div class="stat-unit">Média</div>
+                                <div class="stat-foot positive">◆ Ótimo</div>
+                            </div>
+                        </div>
+
+                        <!-- CRAFTING SECTION -->
+                        <section class="panel">
+                            <div class="panel-head">
+                                <h2>
+                                    <svg class="panel-svg">
+                                        <use href="#i-anvil" />
+                                    </svg>
+                                    CRAFTING – PRODUZA E LUCRE
+                                </h2>
+                                <a
+                                    class="panel-link"
+                                    href="#"
+                                    data-goto="crafting"
+                                    >Ver Todos →</a
+                                >
+                            </div>
+                            <div class="craft-grid" id="craftPreview"></div>
+                        </section>
+
+                        <!-- COLETA SECTION -->
+                        <section class="panel">
+                            <div class="panel-head">
+                                <h2>
+                                    <svg class="panel-svg">
+                                        <use href="#i-pickaxe" />
+                                    </svg>
+                                    COLETA – RECURSOS VALIOSOS
+                                </h2>
+                                <a
+                                    class="panel-link"
+                                    href="#"
+                                    data-goto="coleta"
+                                    >Ver Locais no Mapa →</a
+                                >
+                            </div>
+                            <div class="coleta-grid" id="coletaPreview"></div>
+                        </section>
+
+                        <!-- REVENDA TABLE -->
+                        <section class="panel">
+                            <div class="panel-head">
+                                <h2>
+                                    <svg class="panel-svg">
+                                        <use href="#i-cart" />
+                                    </svg>
+                                    REVENDA – COMPRE BARATO, VENDA CARO
+                                </h2>
+                                <a
+                                    class="panel-link"
+                                    href="#"
+                                    data-goto="revenda"
+                                    >Ver Todas Oportunidades</a
+                                >
+                            </div>
+                            <div class="table-wrap">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>ITEM</th>
+                                            <th>COMPRAR EM</th>
+                                            <th>PREÇO COMPRA</th>
+                                            <th>VENDER EM</th>
+                                            <th>PREÇO VENDA</th>
+                                            <th>LUCRO</th>
+                                            <th>MARGEM</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="revendaPreviewBody"></tbody>
+                                </table>
+                                <button class="full-btn" data-goto="revenda">
+                                    Ver Todas Oportunidades de Revenda
+                                </button>
+                            </div>
+                        </section>
+
+                        <!-- BOTTOM ROW -->
+                        <div class="bottom">
+                            <section class="bot-panel">
+                                <h3>PREÇOS GERAIS DO MERCADO (MÉDIA)</h3>
+                                <div class="metals">
+                                    <div class="metal">
+                                        <div class="metal-icon prata">⬢</div>
+                                        <div class="metal-name">Prata</div>
+                                        <div class="metal-val">1.25</div>
+                                        <div class="metal-trend neutral">
+                                            (=)
+                                        </div>
+                                    </div>
+                                    <div class="metal">
+                                        <div class="metal-icon ouro">●</div>
+                                        <div class="metal-name">Ouro</div>
+                                        <div class="metal-val">6.450</div>
+                                        <div class="metal-trend positive">
+                                            +2.2%
+                                        </div>
+                                    </div>
+                                    <div class="metal">
+                                        <div class="metal-icon cobre">●</div>
+                                        <div class="metal-name">Cobre</div>
+                                        <div class="metal-val">24.5</div>
+                                        <div class="metal-trend negative">
+                                            -1.2%
+                                        </div>
+                                    </div>
+                                    <div class="metal">
+                                        <div class="metal-icon foco">✦</div>
+                                        <div class="metal-name">Foco Médio</div>
+                                        <div class="metal-val">4.200</div>
+                                        <div class="metal-trend positive">
+                                            +3.1%
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="bot-panel">
+                                <h3>ATIVIDADE RECENTE</h3>
+                                <div class="activity" id="activityList"></div>
+                            </section>
+
+                            <section class="bot-panel">
+                                <h3>PRÓXIMAS ATUALIZAÇÕES</h3>
+                                <div class="updates">
+                                    <div class="upd-row">
+                                        <svg class="upd-svg">
+                                            <use href="#i-check" /></svg
+                                        ><span
+                                            >Atualização de preços em:
+                                            <span id="nextPriceUpd"
+                                                >02:45</span
+                                            ></span
+                                        >
+                                    </div>
+                                    <div class="upd-row">
+                                        <svg class="upd-svg">
+                                            <use href="#i-check" /></svg
+                                        ><span
+                                            >Próximo scan completo:
+                                            <span id="nextScan"
+                                                >05:30</span
+                                            ></span
+                                        >
+                                    </div>
+                                    <div class="upd-row">
+                                        <svg class="upd-svg">
+                                            <use href="#i-check" /></svg
+                                        ><span
+                                            >Backup automático:
+                                            <span class="green"
+                                                >Ativo ●</span
+                                            ></span
+                                        >
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT SIDEBAR -->
+                    <aside class="right">
+                        <section class="side-panel">
+                            <div class="panel-head">
+                                <h2>
+                                    <svg class="panel-svg">
+                                        <use href="#i-target" />
+                                    </svg>
+                                    SCANNER – OPORTUNIDADES
+                                </h2>
+                            </div>
+                            <div class="opp" id="oppList"></div>
+                        </section>
+
+                        <section class="side-panel">
+                            <div class="panel-head">
+                                <h2>
+                                    <svg class="panel-svg">
+                                        <use href="#i-arrow-up" />
+                                    </svg>
+                                    PREÇOS EM ALTA
+                                </h2>
+                            </div>
+                            <div class="trend-list" id="trendList"></div>
+                        </section>
+
+                        <section class="side-panel">
+                            <div class="panel-head">
+                                <h2>
+                                    <svg class="panel-svg">
+                                        <use href="#i-bell" />
+                                    </svg>
+                                    ALERTAS
+                                </h2>
+                            </div>
+                            <div class="alerts" id="alertsList"></div>
+                        </section>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- ============== SCANNER VIEW ============== -->
+            <section class="view" id="view-scanner">
+                <div class="page-head">
+                    <h1>
+                        <svg class="page-svg"><use href="#i-scanner" /></svg>
+                        SCANNER DE OPORTUNIDADES
+                    </h1>
+                    <p class="page-sub">
+                        Encontre itens com maior margem de lucro em tempo real
+                    </p>
+                </div>
+
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label>Categoria</label>
+                        <select id="fltCategoria">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Subcategoria</label>
+                        <select id="fltSubcategoria">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Modelo</label>
+                        <select id="fltModelo">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Cidade</label>
+                        <select id="fltCidade">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Grau (Tier)</label>
+                        <select id="fltTier">
+                            <option value="">Todos</option>
+                            <option>T2</option>
+                            <option>T3</option>
+                            <option>T4</option>
+                            <option>T5</option>
+                            <option>T6</option>
+                            <option>T7</option>
+                            <option>T8</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Encantamento</label>
+                        <select id="fltEnch">
+                            <option value="">Todos</option>
+                            <option>0</option>
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Qualidade</label>
+                        <select id="fltQual">
+                            <option value="">Todas</option>
+                            <option>Normal</option>
+                            <option>Bom</option>
+                            <option>Excepcional</option>
+                            <option>Excelente</option>
+                            <option>Obra-prima</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Lucro Mínimo</label>
+                        <input
+                            type="number"
+                            id="fltLucro"
+                            placeholder="0"
+                            min="0"
+                        />
+                    </div>
+                    <div class="filter-group">
+                        <label>Volume Mínimo</label>
+                        <input
+                            type="number"
+                            id="fltVolume"
+                            placeholder="0"
+                            min="0"
+                        />
+                    </div>
+                    <div class="filter-group">
+                        <label>Preço Máximo Compra</label>
+                        <input
+                            type="number"
+                            id="fltPrecoMax"
+                            placeholder="∞"
+                            min="0"
+                        />
+                    </div>
+                    <div class="filter-group">
+                        <label>Buscar</label>
+                        <input
+                            type="text"
+                            id="fltSearch"
+                            placeholder="Nome do item..."
+                        />
+                    </div>
+                    <div class="filter-group filter-actions">
+                        <button class="full-btn" id="btnLimparFiltros">
+                            Limpar Filtros
+                        </button>
+                    </div>
+                </div>
+
+                <section class="panel">
+                    <div class="panel-head">
+                        <h2>
+                            <svg class="panel-svg">
+                                <use href="#i-target" />
+                            </svg>
+                            OPORTUNIDADES ENCONTRADAS
+                        </h2>
+                        <span class="panel-link" id="resultCount">0 itens</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>ITEM</th>
+                                    <th>TIER</th>
+                                    <th>QUAL.</th>
+                                    <th>COMPRAR</th>
+                                    <th>PREÇO</th>
+                                    <th>VENDER</th>
+                                    <th>PREÇO</th>
+                                    <th>LUCRO</th>
+                                    <th>MARGEM</th>
+                                    <th>VOL</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="scannerBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+
+            <!-- ============== ANÁLISE VIEW ============== -->
+            <section class="view" id="view-analise">
+                <div class="page-head">
+                    <h1>
+                        <svg class="page-svg"><use href="#i-analise" /></svg>
+                        ANÁLISE DE MERCADO
+                    </h1>
+                    <p class="page-sub">
+                        Visão completa de tendências e variações
+                    </p>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-head">
+                            <svg class="stat-svg">
+                                <use href="#i-trend-up" /></svg
+                            ><span class="stat-label">EM ALTA HOJE</span>
+                        </div>
+                        <div class="stat-value">42</div>
+                        <div class="stat-unit">itens</div>
+                        <div class="stat-foot positive">↑ +6 vs ontem</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-head">
+                            <svg class="stat-svg">
+                                <use href="#i-trend-up" /></svg
+                            ><span class="stat-label">EM BAIXA HOJE</span>
+                        </div>
+                        <div class="stat-value">28</div>
+                        <div class="stat-unit">itens</div>
+                        <div class="stat-foot" style="color: var(--red)">
+                            ↓ -3 vs ontem
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-head">
+                            <svg class="stat-svg"><use href="#i-coins" /></svg
+                            ><span class="stat-label">VOL. NEGOCIADO 24H</span>
+                        </div>
+                        <div class="stat-value">8.2M</div>
+                        <div class="stat-unit">Prata</div>
+                        <div class="stat-foot positive">↑ +14.2%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-head">
+                            <svg class="stat-svg"><use href="#i-shield" /></svg
+                            ><span class="stat-label">VARIAÇÃO MÉDIA</span>
+                        </div>
+                        <div class="stat-value">+3.4%</div>
+                        <div class="stat-unit">Geral</div>
+                        <div class="stat-foot positive">◆ Mercado em alta</div>
+                    </div>
+                </div>
+
+                <section class="panel">
+                    <div class="panel-head">
+                        <h2>
+                            <svg class="panel-svg">
+                                <use href="#i-arrow-up" />
+                            </svg>
+                            TOP MOVIMENTAÇÕES — ÚLTIMAS 24H
+                        </h2>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>ITEM</th>
+                                    <th>CATEGORIA</th>
+                                    <th>PREÇO ATUAL</th>
+                                    <th>24H</th>
+                                    <th>7D</th>
+                                    <th>VOLUME</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="analiseBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+
+            <!-- ============== HISTÓRICO VIEW ============== -->
+            <section class="view" id="view-historico">
+                <div class="page-head">
+                    <h1>
+                        <svg class="page-svg"><use href="#i-historico" /></svg>
+                        HISTÓRICO DE PREÇOS
+                    </h1>
+                    <p class="page-sub">Análise de séries temporais por item</p>
+                </div>
+
+                <div class="filters-grid filters-slim">
+                    <div class="filter-group">
+                        <label>Item</label>
+                        <select id="histItem"></select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Cidade</label>
+                        <select id="histCidade">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Período</label>
+                        <div class="period-tabs" id="periodTabs">
+                            <button class="period-tab active" data-period="24h">
+                                24h
+                            </button>
+                            <button class="period-tab" data-period="7d">
+                                7d
+                            </button>
+                            <button class="period-tab" data-period="30d">
+                                30d
+                            </button>
+                            <button class="period-tab" data-period="90d">
+                                90d
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="panel">
+                    <div class="panel-head">
+                        <h2 id="histTitle">
+                            <svg class="panel-svg">
+                                <use href="#i-arrow-up" />
+                            </svg>
+                            EVOLUÇÃO DO PREÇO
+                        </h2>
+                        <div class="hist-info" id="histInfo"></div>
+                    </div>
+                    <div class="chart-wrap">
+                        <canvas id="histChart"></canvas>
+                    </div>
+                </section>
+
+                <div class="hist-cards">
+                    <div class="stat-card">
+                        <div class="stat-head">
+                            <svg class="stat-svg"><use href="#i-arr-up" /></svg
+                            ><span class="stat-label">PREÇO MÁXIMO</span>
+                        </div>
+                        <div class="stat-value" id="histMax">-</div>
+                        <div class="stat-foot link" id="histMaxDate">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-head">
+                            <svg class="stat-svg">
+                                <use href="#i-arr-down" /></svg
+                            ><span class="stat-label">PREÇO MÍNIMO</span>
+                        </div>
+                        <div class="stat-value" id="histMin">-</div>
+                        <div class="stat-foot link" id="histMinDate">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-head">
+                            <svg class="stat-svg"><use href="#i-shield" /></svg
+                            ><span class="stat-label">PREÇO MÉDIO</span>
+                        </div>
+                        <div class="stat-value" id="histAvg">-</div>
+                        <div class="stat-foot link">no período</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-head">
+                            <svg class="stat-svg">
+                                <use href="#i-trend-up" /></svg
+                            ><span class="stat-label">VARIAÇÃO</span>
+                        </div>
+                        <div class="stat-value" id="histVar">-</div>
+                        <div class="stat-foot link">início → fim</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============== CRAFTING VIEW ============== -->
+            <section class="view" id="view-crafting">
+                <div class="page-head">
+                    <h1>
+                        <svg class="page-svg"><use href="#i-crafting" /></svg>
+                        CRAFTING – RECEITAS E LUCRO
+                    </h1>
+                    <p class="page-sub">
+                        Calcule custo de produção e margem de cada item
+                    </p>
+                </div>
+
+                <div class="filters-grid filters-slim">
+                    <div class="filter-group">
+                        <label>Categoria</label>
+                        <select id="craftCat">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Cidade de Crafting</label>
+                        <select id="craftCity">
+                            <option value="">Qualquer</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Lucro Mínimo (%)</label>
+                        <input
+                            type="number"
+                            id="craftMinMargin"
+                            placeholder="0"
+                        />
+                    </div>
+                    <div class="filter-group">
+                        <label>Buscar Receita</label>
+                        <input
+                            type="text"
+                            id="craftSearch"
+                            placeholder="Nome do item..."
+                        />
+                    </div>
+                </div>
+
+                <div class="craft-list" id="craftList"></div>
+            </section>
+
+            <!-- ============== PLANEJADOR VIEW ============== -->
+            <section class="view" id="view-planejador">
+                <div class="page-head">
+                    <h1>
+                        <svg class="page-svg"><use href="#i-map" /></svg>
+                        PLANEJADOR DE CRAFTING + COLETA
+                    </h1>
+                    <p class="page-sub">
+                        Escolha o item, descubra os recursos e os melhores
+                        locais para coletar
+                    </p>
+                </div>
+
+                <div class="filters-grid filters-slim">
+                    <div class="filter-group" style="grid-column: span 2">
+                        <label>Item que deseja produzir</label>
+                        <select id="planRecipe"></select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Tier máximo (zona)</label>
+                        <select id="planMaxTier">
+                            <option value="all">
+                                Qualquer (incluindo Black Zone)
+                            </option>
+                            <option value="red">Até Red Zone</option>
+                            <option value="safe">Apenas Zonas Seguras</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Quantidade</label>
+                        <input
+                            type="number"
+                            id="planQty"
+                            value="1"
+                            min="1"
+                            max="999"
+                        />
+                    </div>
+                </div>
+
+                <div class="planner-grid">
+                    <!-- LEFT: MAP -->
+                    <section class="panel planner-map-panel">
+                        <div class="panel-head">
+                            <h2>
+                                <svg class="panel-svg">
+                                    <use href="#i-map" />
+                                </svg>
+                                MAPA DE ALBION
+                            </h2>
+                            <div class="map-legend">
+                                <span class="lg lg-safe">Safe</span>
+                                <span class="lg lg-red">Red</span>
+                                <span class="lg lg-black">Black</span>
+                                <span class="lg lg-mystic">Mystic</span>
+                            </div>
+                        </div>
+                        <div class="map-container">
+                            <svg
+                                id="planMap"
+                                viewBox="0 0 600 520"
+                                preserveAspectRatio="xMidYMid meet"
+                            ></svg>
+                            <div class="map-tooltip" id="mapTooltip"></div>
+                        </div>
+                    </section>
+
+                    <!-- RIGHT: SOURCES + SUMMARY -->
+                    <aside class="planner-side">
+                        <section class="panel">
+                            <div class="panel-head">
+                                <h2>
+                                    <svg class="panel-svg">
+                                        <use href="#i-anvil" />
+                                    </svg>
+                                    ITEM ESCOLHIDO
+                                </h2>
+                            </div>
+                            <div id="planItemInfo"></div>
+                        </section>
+
+                        <section class="panel">
+                            <div class="panel-head">
+                                <h2>
+                                    <svg class="panel-svg">
+                                        <use href="#i-pickaxe" />
+                                    </svg>
+                                    RECURSOS NECESSÁRIOS
+                                </h2>
+                            </div>
+                            <div id="planSources"></div>
+                        </section>
+
+                        <section class="panel">
+                            <div class="panel-head">
+                                <h2>
+                                    <svg class="panel-svg">
+                                        <use href="#i-target" />
+                                    </svg>
+                                    RESUMO DA EXPEDIÇÃO
+                                </h2>
+                            </div>
+                            <div id="planSummary"></div>
+                        </section>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- ============== COLETA VIEW ============== -->
+            <section class="view" id="view-coleta">
+                <div class="page-head">
+                    <h1>
+                        <svg class="page-svg"><use href="#i-coleta" /></svg>
+                        COLETA – RECURSOS E REGIÕES
+                    </h1>
+                    <p class="page-sub">
+                        Mapa de recursos com concorrência e rentabilidade
+                    </p>
+                </div>
+
+                <div class="filters-grid filters-slim">
+                    <div class="filter-group">
+                        <label>Tipo de Recurso</label>
+                        <select id="coletaTipo">
+                            <option value="">Todos</option>
+                            <option>Madeira</option>
+                            <option>Minério</option>
+                            <option>Fibra</option>
+                            <option>Pele</option>
+                            <option>Pedra</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Tier</label>
+                        <select id="coletaTier">
+                            <option value="">Todos</option>
+                            <option>T3</option>
+                            <option>T4</option>
+                            <option>T5</option>
+                            <option>T6</option>
+                            <option>T7</option>
+                            <option>T8</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Concorrência</label>
+                        <select id="coletaConc">
+                            <option value="">Todas</option>
+                            <option>Baixa</option>
+                            <option>Média</option>
+                            <option>Alta</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Buscar</label>
+                        <input
+                            type="text"
+                            id="coletaSearch"
+                            placeholder="Recurso ou região..."
+                        />
+                    </div>
+                </div>
+
+                <div class="coleta-big-grid" id="coletaGrid"></div>
+            </section>
+
+            <!-- ============== REVENDA VIEW ============== -->
+            <section class="view" id="view-revenda">
+                <div class="page-head">
+                    <h1>
+                        <svg class="page-svg"><use href="#i-revenda" /></svg>
+                        REVENDA — COMPRE BARATO, VENDA CARO
+                    </h1>
+                    <p class="page-sub">
+                        Rotas de arbitragem entre cidades em tempo real
+                    </p>
+                </div>
+
+                <div class="filters-grid filters-slim">
+                    <div class="filter-group">
+                        <label>Comprar Em</label>
+                        <select id="revBuyCity">
+                            <option value="">Qualquer</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Vender Em</label>
+                        <select id="revSellCity">
+                            <option value="">Qualquer</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Margem Mínima (%)</label>
+                        <input
+                            type="number"
+                            id="revMinMargin"
+                            placeholder="0"
+                        />
+                    </div>
+                    <div class="filter-group">
+                        <label>Lucro Mínimo</label>
+                        <input
+                            type="number"
+                            id="revMinProfit"
+                            placeholder="0"
+                        />
+                    </div>
+                </div>
+
+                <section class="panel">
+                    <div class="panel-head">
+                        <h2>
+                            <svg class="panel-svg"><use href="#i-cart" /></svg>
+                            OPORTUNIDADES DE REVENDA
+                        </h2>
+                        <span class="panel-link" id="revCount">0 rotas</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>ITEM</th>
+                                    <th>COMPRAR EM</th>
+                                    <th>PREÇO COMPRA</th>
+                                    <th>VENDER EM</th>
+                                    <th>PREÇO VENDA</th>
+                                    <th>LUCRO</th>
+                                    <th>MARGEM</th>
+                                    <th>VOL</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="revBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+
+            <!-- ============== CONFIG VIEW ============== -->
+            <section class="view" id="view-config">
+                <div class="page-head">
+                    <h1>
+                        <svg class="page-svg"><use href="#i-config" /></svg>
+                        CONFIGURAÇÕES
+                    </h1>
+                    <p class="page-sub">
+                        Personalize alertas, atualizações e preferências
+                    </p>
+                </div>
+
+                <div class="config-grid">
+                    <section class="panel">
+                        <div class="panel-head">
+                            <h2>
+                                <svg class="panel-svg">
+                                    <use href="#i-bell" />
+                                </svg>
+                                ALERTAS
+                            </h2>
+                        </div>
+                        <div class="config-list">
+                            <label class="config-row">
+                                <span
+                                    >Alertar oportunidades acima de margem</span
+                                >
+                                <input
+                                    type="number"
+                                    id="cfgMargin"
+                                    value="40"
+                                    min="0"
+                                    max="500"
+                                />
+                                <span>%</span>
+                            </label>
+                            <label class="config-row">
+                                <span>Alertar variação de preço acima de</span>
+                                <input
+                                    type="number"
+                                    id="cfgPriceChange"
+                                    value="15"
+                                    min="0"
+                                    max="500"
+                                />
+                                <span>%</span>
+                            </label>
+                            <label class="config-row toggle-row">
+                                <span>Notificar em tempo real</span>
+                                <input
+                                    type="checkbox"
+                                    id="cfgRealtime"
+                                    checked
+                                />
+                            </label>
+                            <label class="config-row toggle-row">
+                                <span>Som ao detectar oportunidade alta</span>
+                                <input type="checkbox" id="cfgSound" />
+                            </label>
+                        </div>
+                    </section>
+
+                    <section class="panel">
+                        <div class="panel-head">
+                            <h2>
+                                <svg class="panel-svg">
+                                    <use href="#i-refresh" />
+                                </svg>
+                                ATUALIZAÇÕES
+                            </h2>
+                        </div>
+                        <div class="config-list">
+                            <label class="config-row">
+                                <span>Intervalo de atualização de preços</span>
+                                <select id="cfgUpdInterval">
+                                    <option value="1">1 min</option>
+                                    <option value="3">3 min</option>
+                                    <option value="5" selected>5 min</option>
+                                    <option value="10">10 min</option>
+                                    <option value="30">30 min</option>
+                                </select>
+                            </label>
+                            <label class="config-row toggle-row">
+                                <span>Backup automático diário</span>
+                                <input type="checkbox" id="cfgBackup" checked />
+                            </label>
+                            <label class="config-row toggle-row">
+                                <span>Sincronizar com servidor</span>
+                                <input type="checkbox" id="cfgSync" checked />
+                            </label>
+                        </div>
+                    </section>
+
+                    <section class="panel">
+                        <div class="panel-head">
+                            <h2>
+                                <svg class="panel-svg">
+                                    <use href="#i-star" />
+                                </svg>
+                                FAVORITOS
+                            </h2>
+                        </div>
+                        <div id="favList" class="fav-list"></div>
+                    </section>
+
+                    <section class="panel">
+                        <div class="panel-head">
+                            <h2>
+                                <svg class="panel-svg">
+                                    <use href="#i-account" />
+                                </svg>
+                                CONTA
+                            </h2>
+                        </div>
+                        <div class="config-list">
+                            <label class="config-row">
+                                <span>Nome do trader</span>
+                                <input
+                                    type="text"
+                                    id="cfgName"
+                                    value="Trader"
+                                    style="flex: 1; max-width: 180px"
+                                />
+                            </label>
+                            <label class="config-row">
+                                <span>Servidor</span>
+                                <select id="cfgServer">
+                                    <option>Albion West</option>
+                                    <option>Albion East</option>
+                                    <option>Albion Europa</option>
+                                </select>
+                            </label>
+                            <button class="full-btn" id="btnSaveConfig">
+                                Salvar Configurações
+                            </button>
+                        </div>
+                    </section>
+                </div>
+            </section>
+        </div>
+
+        <!-- MODAL -->
+        <div class="modal-back" id="modal">
+            <div class="modal-card">
+                <button class="modal-close" id="modalClose">×</button>
+                <div id="modalContent"></div>
+            </div>
+        </div>
+
+        <!-- TOAST -->
+        <div class="toast-wrap" id="toastWrap"></div>
+
+        <script src="script.js"></script>
+    </body>
+</html>
+<script src="api.js"></script>
+<script src="script.js"></script>
